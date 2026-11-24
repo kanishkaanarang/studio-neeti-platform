@@ -7,7 +7,7 @@ const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
 
 function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-gold/30 bg-espresso/95 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-gold/30 bg-espresso">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Image
           src="/logo.png"
