@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Services from "@/components/Services";
+import Gallery from "@/components/Gallery";
 
 const WHATSAPP_NUMBER = "919873278736";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -75,6 +76,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Services />
+      <Gallery />
       <Contact />
     </main>
   );
