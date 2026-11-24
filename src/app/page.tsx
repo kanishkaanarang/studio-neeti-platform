@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Services from "@/components/Services";
 
 const WHATSAPP_NUMBER = "919873278736";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -31,7 +32,7 @@ function Header() {
 function Hero() {
   return (
     <section className="bg-espresso px-5 py-24 text-center sm:py-32">
-      <p className="mb-4 text-sm tracking-[0.35em] text-gold">
+      <p className="mb-4 text-xs tracking-[0.2em] text-gold sm:text-sm sm:tracking-[0.35em]">
         PHOTOGRAPHY &amp; FILMS · NEW DELHI
       </p>
       <h1 className="mx-auto max-w-3xl text-4xl text-cream sm:text-6xl">
@@ -73,6 +74,7 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
+      <Services />
       <Contact />
     </main>
   );
