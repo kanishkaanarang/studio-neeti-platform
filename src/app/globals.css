@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
+/* Studio Neeti design system
+   Palette taken from the logo: warm espresso, cream, champagne gold. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #faf6f0;
+  --sand: #f1e9dd;
+  --espresso: #1e1412;
+  --coffee: #4a3428;
+  --mocha: #7a5c49;
+  --gold: #c9a878;
+  --gold-deep: #8a6a2f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-espresso: var(--espresso);
+  --color-coffee: var(--coffee);
+  --color-mocha: var(--mocha);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: var(--font-body), system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Georgia, serif;
+    color: var(--coffee);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--espresso);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
