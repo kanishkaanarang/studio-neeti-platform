@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { services } from "@/data/services";
+import { saveEnquiry } from "@/lib/enquiries";
 
 const MAX = { name: 80, phone: 20, email: 120, eventDate: 20, city: 80, message: 1000 };
 
@@ -62,8 +63,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please choose a service." }, { status: 400 });
   }
 
-  // TODO: save to an AWS database. For now we only log non-sensitive details.
-  console.log("New enquiry", { name, service, eventDate, city, messageLength: message.length });
+  try {
+    const enquiryId = await saveEnquiry({
+      name,
+      phone: digits.slice(-10),
+      email,
+      service,
+      eventDate,
+      city,
+      message,
+    });
+    console.log("Enquiry saved", { enquiryId, service });
+  } catch (err) {
+    // Log only the error type, never keys or customer details.
+    console.error("Could not save enquiry", err instanceof Error ? err.name : "unknown");
+    return NextResponse.json(
+      { error: "We could not save your enquiry. Please message us on WhatsApp instead." },
+      { status: 500 }
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
