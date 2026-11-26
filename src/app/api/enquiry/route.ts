@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { services } from "@/data/services";
 import { saveEnquiry } from "@/lib/enquiries";
+import { notifyStudio } from "@/lib/notify";
 
 const MAX = { name: 80, phone: 20, email: 120, eventDate: 20, city: 80, message: 1000 };
 
@@ -74,6 +75,22 @@ export async function POST(request: Request) {
       message,
     });
     console.log("Enquiry saved", { enquiryId, service });
+
+    // Best-effort email to the studio. A failure here must never lose or block the enquiry.
+    try {
+      await notifyStudio({
+        enquiryId,
+        name,
+        phone: digits.slice(-10),
+        email,
+        service,
+        eventDate,
+        city,
+        message,
+      });
+    } catch (mailErr) {
+      console.error("Could not send notification", mailErr instanceof Error ? mailErr.name : "unknown");
+    }
   } catch (err) {
     // Log only the error type, never keys or customer details.
     console.error("Could not save enquiry", err instanceof Error ? err.name : "unknown");
