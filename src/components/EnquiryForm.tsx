@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/services";
 
 // Same number as in page.tsx; we will centralise this later.
-const WHATSAPP_NUMBER = "919873278736";
+import { WHATSAPP_NUMBER } from "@/data/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 

@@ -3,7 +3,7 @@ import Services from "@/components/Services";
 import Gallery from "@/components/Gallery";
 import EnquiryForm from "@/components/EnquiryForm";
 
-const WHATSAPP_NUMBER = "919873278736";
+import { WHATSAPP_NUMBER } from "@/data/site";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hello Studio Neeti, I would like to know more about your photography and films."
 )}`;
