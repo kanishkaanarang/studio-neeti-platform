@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Services from "@/components/Services";
+import About from "@/components/About";
 import Gallery from "@/components/Gallery";
+import Hero from "@/components/Hero";
 import EnquiryForm from "@/components/EnquiryForm";
 
 import { WHATSAPP_NUMBER } from "@/data/site";
@@ -31,29 +33,6 @@ function Header() {
   );
 }
 
-function Hero() {
-  return (
-    <section className="bg-espresso px-5 py-24 text-center sm:py-32">
-      <p className="mb-4 text-xs tracking-[0.2em] text-gold sm:text-sm sm:tracking-[0.35em]">
-        PHOTOGRAPHY &amp; FILMS · NEW DELHI
-      </p>
-      <h1 className="mx-auto max-w-3xl text-4xl text-cream sm:text-6xl">
-        Moments worth keeping, told with care.
-      </h1>
-      <p className="mx-auto mt-6 max-w-xl text-cream/75">
-        Weddings, pre-wedding shoots, portraits and events, captured across India
-        by Studio Neeti.
-      </p>
-      <a
-        href={WHATSAPP_LINK}
-        className="mt-10 inline-block rounded-full bg-gold px-8 py-3 text-sm tracking-widest text-espresso transition hover:bg-cream"
-      >
-        PLAN YOUR SHOOT
-      </a>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section className="bg-sand px-5 py-20 text-center">
@@ -75,8 +54,9 @@ export default function Home() {
   return (
     <main>
       <Header />
-      <Hero />
+      <Hero whatsappLink={WHATSAPP_LINK} />
       <Services />
+      <About />
       <Gallery />
       <EnquiryForm />
       <Contact />
