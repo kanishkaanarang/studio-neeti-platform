@@ -1,6 +1,5 @@
 import { galleryItems, INSTAGRAM_URL } from "@/data/gallery";
-
-const tones = ["bg-sand", "bg-gold/30", "bg-coffee/70", "bg-mocha/50"];
+import GalleryBoard from "@/components/GalleryBoard";
 
 export default function Gallery() {
   return (
@@ -13,27 +12,7 @@ export default function Gallery() {
           Fresh from the studio
         </h2>
 
-        <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {galleryItems.map((item, i) => (
-            <a
-              key={item.id}
-              href={item.permalink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group relative block aspect-square overflow-hidden rounded-xl ${tones[i % tones.length]}`}
-            >
-              {item.url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={item.url}
-                  alt={item.caption}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              ) : null}
-            </a>
-          ))}
-        </div>
+        <GalleryBoard items={galleryItems} />
 
         <div className="mt-10 text-center">
           <a
